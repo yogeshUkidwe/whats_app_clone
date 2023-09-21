@@ -25,20 +25,7 @@ class _StatsPageState extends State<StatsPage>
   int _currentIndex = 0;
   List<Transaction> costList = [];
   List<String> uniqueMonths = [];
-  List expenses = [
-    {
-      "icon": Icons.arrow_back,
-      "color": blue,
-      "label": "Income",
-      "cost": "\$6593.75"
-    },
-    {
-      "icon": Icons.arrow_forward,
-      "color": red,
-      "label": "Expenses",
-      "cost": "\$8964.75"
-    }
-  ];
+
   @override
   void initState() {
     uniqueMonths =
@@ -106,13 +93,13 @@ class _StatsPageState extends State<StatsPage>
             children: List.generate(uniqueMonths.length, (index) {
               costList = [];
               costList = Provider.of<UsersSheetsApi>(context, listen: false)
-                  .getListTransactionAsDate(dateTimeMonthYear
-                      .parseLoose(uniqueMonths[index]));
-              var monylytotalgetTotal =
-                  Provider.of<UsersSheetsApi>(context, listen: false)
-                      .getTotalBudgetCostForMonth([], dateTimeMonthYear
-                      .parseLoose(uniqueMonths[index]).year, dateTimeMonthYear
-                      .parseLoose(uniqueMonths[index]).month);
+                  .getListTransactionAsMonth(
+                      dateTimeMonthYear.parseLoose(uniqueMonths[index]));
+              var monylytotalgetTotal = Provider.of<UsersSheetsApi>(context,
+                      listen: false)
+                  .getTotalBudgetCostForMonth([],
+                      dateTimeMonthYear.parseLoose(uniqueMonths[index]).year,
+                      dateTimeMonthYear.parseLoose(uniqueMonths[index]).month);
               return SingleChildScrollView(
                   child: Column(
                 children: [
@@ -152,13 +139,6 @@ class _StatsPageState extends State<StatsPage>
                                 SizedBox(
                                   height: 10,
                                 ),
-                                Text(
-                                '₹ ${monylytotalgetTotal.toString()}',
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.bold,
-                                    fontSize: 25,
-                                  ),
-                                ),
                               ],
                             ),
                           ),
@@ -167,7 +147,7 @@ class _StatsPageState extends State<StatsPage>
                             child: Container(
                               width: size.width - 20,
                               height: 150,
-                              child: LineChart(mainData()),
+                              child: LineChart(mainData(costList, context)),
                             ),
                           )
                         ]),
@@ -177,68 +157,122 @@ class _StatsPageState extends State<StatsPage>
                   SizedBox(
                     height: 20,
                   ),
-                  Wrap(
-                      spacing: 20,
-                      children: List.generate(expenses.length, (index) {
-                        return Container(
-                          width: (size.width - 60) / 2,
-                          height: 170,
-                          decoration: BoxDecoration(
-                              color: white,
-                              borderRadius: BorderRadius.circular(12),
-                              boxShadow: [
-                                BoxShadow(
-                                    color: grey.withOpacity(0.01),
-                                    spreadRadius: 10,
-                                    blurRadius: 3)
-                              ]),
-                          child: Padding(
-                            padding: const EdgeInsets.only(
-                                left: 25.0, right: 25, top: 20, bottom: 20),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  Wrap(spacing: 20, children: [
+                    Container(
+                      width: (size.width - 60) / 2,
+                      height: 170,
+                      decoration: BoxDecoration(
+                          color: white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                                color: grey.withOpacity(0.01),
+                                spreadRadius: 10,
+                                blurRadius: 3)
+                          ]),
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            left: 25.0, right: 25, top: 20, bottom: 20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                  color: Colors.green, shape: BoxShape.circle),
+                              child: Center(
+                                child: Icon(
+                                  Icons.arrow_downward,
+                                  color: white,
+                                ),
+                              ),
+                            ),
+                            Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Container(
-                                  width: 40,
-                                  height: 40,
-                                  decoration: BoxDecoration(
-                                      color: expenses[index]['color'],
-                                      shape: BoxShape.circle),
-                                  child: Center(
-                                    child: Icon(
-                                      expenses[index]['icon'],
-                                      color: white,
-                                    ),
+                                Text(
+                                  "Income",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 24,
+                                      color: black.withOpacity(0.5)),
+                                ),
+                                SizedBox(
+                                  height: 8,
+                                ),
+                                Text(
+                                  '₹ xxxx',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 20,
                                   ),
                                 ),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      expenses[index]['label'],
-                                      style: TextStyle(
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: 13,
-                                          color: black.withOpacity(0.5)),
-                                    ),
-                                    SizedBox(
-                                      height: 8,
-                                    ),
-                                    Text(
-                                      expenses[index]['cost'],
-                                      style: TextStyle(
-                                        fontWeight: FontWeight.bold,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                  ],
-                                )
                               ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                    Container(
+                      width: (size.width - 60) / 2,
+                      height: 170,
+                      decoration: BoxDecoration(
+                          color: white,
+                          borderRadius: BorderRadius.circular(12),
+                          boxShadow: [
+                            BoxShadow(
+                                color: grey.withOpacity(0.01),
+                                spreadRadius: 10,
+                                blurRadius: 3)
+                          ]),
+                      child: Padding(
+                        padding: const EdgeInsets.only(
+                            left: 25.0, right: 25, top: 20, bottom: 20),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              width: 40,
+                              height: 40,
+                              decoration: BoxDecoration(
+                                  color: Colors.red, shape: BoxShape.circle),
+                              child: Center(
+                                child: Icon(
+                                  Icons.arrow_upward,
+                                  color: white,
+                                ),
+                              ),
                             ),
-                          ),
-                        );
-                      }))
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "Expense",
+                                  style: TextStyle(
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: 24,
+                                      color: black.withOpacity(0.5)),
+                                ),
+                                SizedBox(
+                                  height: 8,
+                                ),
+                                Text(
+                                  '₹ ${monylytotalgetTotal.toString()}',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.bold,
+                                    fontSize: 20,
+                                  ),
+                                ),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
+                  ])
                 ],
               ));
             }),

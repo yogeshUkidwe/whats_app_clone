@@ -33,7 +33,6 @@ class UsersSheetsApi {
     });
     transaction = tempSevaList;
     transaction.sort((a, b) => b.dateTime.compareTo(a.dateTime));
-
   }
 
   List<Transaction> getCountForDateWiseSort(DateTime selectedDate) {
@@ -47,20 +46,46 @@ class UsersSheetsApi {
           element.budgetType == "exp";
     }).toList();
   }
+
   List<String> getUniqueMonths() {
     Set<String> uniqueMonths = Set<String>();
 
     for (DateTime date in dateList) {
-      String month = DateFormat.MMM().format(date); // Get the moonth in short format
+      String month =
+          DateFormat.MMM().format(date); // Get the moonth in short format
       String year = DateFormat.y().format(date);
       DateFormat displayFormat = DateFormat('MMM yyyy');
       // Get the year
 
-      uniqueMonths.add(DateFormat('MMM yyyy').format(date)); // Combine month and year as a string
+      uniqueMonths.add(DateFormat('MMM yyyy')
+          .format(date)); // Combine month and year as a string
     }
 
     return uniqueMonths.toList();
   }
+
+  List<Transaction> getListTransactionAsMonth(DateTime selectedDate) {
+    // Create a set to store unique dates
+    final uniqueDates = <DateTime>{};
+
+    return transaction.where((element) {
+      final elementDateOnly = DateTime(
+          element.dateTime.year, element.dateTime.month, element.dateTime.day);
+      final selectedDateOnly =
+          DateTime(selectedDate.year, selectedDate.month, element.dateTime.day);
+
+      // Check if the date is unique
+      if (uniqueDates.contains(elementDateOnly)) {
+        return false;
+      } else {
+        uniqueDates.add(elementDateOnly);
+        return elementDateOnly.isAtSameMomentAs(selectedDateOnly) &&
+            element.budgetType == "exp";
+      }
+    }).toList()
+      ..sort((a, b) => a.dateTime.compareTo(b.dateTime));
+  }
+
   List<Transaction> getListTransactionAsDate(DateTime selectedDate) {
     final selectedDateOnly =
         DateTime(selectedDate.year, selectedDate.month, selectedDate.day);
@@ -116,7 +141,6 @@ class UsersSheetsApi {
 
   void submitForm(Transaction transaction) async {
     try {
-
       await http.get(Uri.parse(URL + transaction.toParams())).then((response) {
         callback(convert.jsonDecode(response.body)['status']);
       });
