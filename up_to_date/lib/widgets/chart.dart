@@ -14,7 +14,7 @@ LineChartData mainData(List<Transaction> myList, BuildContext context) {
   for (int i = 0; i < myList.length; i++) {
     // Assuming your data source is myList and each element has x and y values
     double xValue = i.toDouble(); // Replace with your actual x value
-    double yValue =i.toDouble(); // Replace with your actual y value
+    double yValue = i.toDouble(); // Replace with your actual y value
     dynamicSpots.add(FlSpot(xValue, yValue));
   }
   return LineChartData(
@@ -41,17 +41,15 @@ LineChartData mainData(List<Transaction> myList, BuildContext context) {
       ),
       topTitles: SideTitles(
         showTitles: true,
-        getTextStyles: (context, value) =>  TextStyle(
+        getTextStyles: (context, value) => TextStyle(
           color: Colors.red.shade400,
           fontSize: 12,
         ),
         getTitles: (value) {
-          final list= Provider.of<UsersSheetsApi>(context, listen: false)
+          final list = Provider.of<UsersSheetsApi>(context, listen: false)
               .getListTransactionAsDate(myList[value.toInt()].dateTime);
           return '₹ ${Provider.of<UsersSheetsApi>(context, listen: false).getTotalBudgetCost(list).toString()}';
         },
-        reservedSize: 28,
-        margin: 12,
       ),
       leftTitles: SideTitles(
         showTitles: true,
@@ -83,7 +81,7 @@ LineChartData mainData(List<Transaction> myList, BuildContext context) {
     maxY: 6,
     lineBarsData: [
       LineChartBarData(
-        spots:[],
+        spots: [],
         isCurved: true,
         colors: gradientColors,
         barWidth: 3,

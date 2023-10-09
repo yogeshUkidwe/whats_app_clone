@@ -11,17 +11,17 @@ import 'package:up_to_date/model/transaction.dart';
 class UsersSheetsApi {
   List<Transaction> transaction = [];
   List<DateTime> dateList = [];
-  final void Function(String) callback;
+
   static const String URL =
       "https://script.google.com/macros/s/AKfycbzBXB06g_Lwux3LZB4z0Tsm5izXY0vd1BhMHoiWn0LV-lb4SrinYZzohBfPO44bO3GbhA/exec";
   static const STATUS_SUCCESS = "SUCCESS";
   String createBudgetLink =
       'https://script.google.com/macros/s/AKfycbw0GFt3qnggJBP8m6G1cjLDpOmFGcCehQ1LaPa95AlD2pqvg8BfKyQB4G4xPlmDKgm63w/exec';
-  UsersSheetsApi(this.callback);
+  UsersSheetsApi();
 
   Future getTaskFromSheet() async {
     var rawData = await http.get(Uri.parse(
-        "https://script.google.com/macros/s/AKfycbxiQPq3o0v34zd1jg1wyxObprUp4zE_iuLjSsGITi1cuiXkGAunjMwH8swX2yXEr2g6wQ/exec"));
+        "https://script.google.com/macros/s/AKfycbxGeNAshldgnot_Fc9sJ58DyvayY-YD-e_Dh6OwrA7Ccow6NlxSXGhAEkt-byF8i0dHkA/exec"));
     var jsonProspectList = convert.jsonDecode(rawData.body);
     // taskList = jsonProspectList.map((json) {
     //   print('heredaa');
@@ -142,7 +142,7 @@ class UsersSheetsApi {
   void submitForm(Transaction transaction) async {
     try {
       await http.get(Uri.parse(URL + transaction.toParams())).then((response) {
-        callback(convert.jsonDecode(response.body)['status']);
+        // callback(convert.jsonDecode(response.body)['status']);
       });
     } catch (e) {
       print(e);
@@ -170,7 +170,7 @@ double dateToGsheets(DateTime dateTime, {bool localTime = true}) {
 
 DateTime dateFromGsheets(String value, {bool localTime = true}) {
   final date = double.tryParse(value ?? '');
-  if (date == null) return null;
-  final millis = (date - gsDateBase) * gsDateFactor;
+
+  final millis = (date! - gsDateBase) * gsDateFactor;
   return DateTime.fromMillisecondsSinceEpoch(millis.toInt(), isUtc: localTime);
 }

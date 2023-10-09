@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_icons/flutter_icons.dart';
-import 'package:flutter_typeahead/flutter_typeahead.dart';
 import 'package:provider/provider.dart';
 import 'package:up_to_date/json/create_budget_json.dart';
 import 'package:up_to_date/theme/colors.dart';
@@ -14,7 +12,7 @@ class CreateBudgetPage extends StatefulWidget {
 
 class _CreateBudgetPageState extends State<CreateBudgetPage> {
   int activeCategory = 0;
-  List<bool> isSelected;
+  late List<bool> isSelected;
   TextEditingController _budgetName =
       TextEditingController(text: categories[0]['name']);
   TextEditingController _budgetCost = TextEditingController();
@@ -61,7 +59,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Expense Transaction ",
+                    "Create Transaction ",
                     style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
@@ -75,7 +73,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                           budgetCost: _budgetCost.text,
                           budgetType: "exp",
                           dateTime: DateTime.now(),
-                          name: 'Yogesh Ukidwe');
+                          name: 'Yogesh Ukidwe',imageUrl: '',userName: '');
                       Provider.of<UsersSheetsApi>(context, listen: false)
                           .createBudget(transaction);
                       final snackBar = SnackBar(
@@ -154,93 +152,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
               isSelected: isSelected,
             ),
           ),
-          Padding(
-            padding: const EdgeInsets.only(left: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text("Budget name ",
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: black.withOpacity(0.6))),
-                TextField(
-                  controller: _budgetName,
-                  cursorColor: black,
-                  style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
-                  decoration: InputDecoration(
-                      border: InputBorder.none, hintText: "Enter Name"),
-                ),
-                SizedBox(
-                  height: 20,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Container(
-                      width: size.width - 140,
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text("Enter amount",
-                              style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: black.withOpacity(0.6))),
-                          TypeAheadFormField(
-                            textFieldConfiguration: TextFieldConfiguration(
-                                focusNode: _beginerNameFocusNode,
-                                onSubmitted: (_) {
-                                  FocusScope.of(context)
-                                      .requestFocus(_donatorNameFocusNode);
-                                },
-                                controller: _budgetName,
-                                decoration: InputDecoration(
-                                  labelText: 'Enter/Select title of name',
-                                  border: InputBorder.none,
-                                )),
-                            suggestionsCallback: (pattern) {
-                              // return UsersSheetsApi.getBeginnerNameSuggestions(
-                              //     pattern);
-                            },
-                            itemBuilder: (context, suggestion) {
-                              return ListTile(
-                                title: Text(suggestion.toString()),
-                              );
-                            },
-                            transitionBuilder:
-                                (context, suggestionsBox, controller) {
-                              return suggestionsBox;
-                            },
-                            onSuggestionSelected: (suggestion) {
-                              _budgetName.text = suggestion.toString();
-                            },
-                            validator: (value) {
-                              if (value.isEmpty) {
-                                return 'please Select/Enter Donor name';
-                              }
-                            },
-                          ),
-                          TextField(
-                            controller: _budgetCost,
-                            cursorColor: black,
-                            style: TextStyle(
-                                fontSize: 17, fontWeight: FontWeight.bold),
-                            decoration: InputDecoration(
-                                border: InputBorder.none,
-                                hintText: "Enter Budget Cost"),
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(
-                      width: 15,
-                    ),
-                  ],
-                )
-              ],
-            ),
-          )
+
         ],
       ),
     );
@@ -272,7 +184,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                         fontWeight: FontWeight.bold,
                         color: black),
                   ),
-                  Icon(AntDesign.search1)
+                  Icon(Icons.add)
                 ],
               ),
             ),
@@ -367,11 +279,6 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Budget name ",
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: black.withOpacity(0.6))),
                 TextField(
                   controller: _budgetName,
                   cursorColor: black,
@@ -390,11 +297,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Enter amount",
-                              style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: black.withOpacity(0.6))),
+
                           TextField(
                             controller: _budgetCost,
                             cursorColor: black,
@@ -423,9 +326,9 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                               budgetName: _budgetName.text,
                               budgetCost: _budgetCost.text,
                               budgetType: "inc",
-                              dateTime: DateTime.now());
-                          Provider.of<UsersSheetsApi>(context, listen: false)
-                              .submitForm(transaction);
+                              dateTime: DateTime.now(), name: '',imageUrl: '',userName: '');
+                          // Provider.of<UsersSheetsApi>(context, listen: false)
+                          //     .submitForm(transaction);
                           // UsersSheetsApi.insertTransaction(
                           //     _budgetName.text, _budgetCost.text, 'inc');
                           final snackBar = SnackBar(
@@ -481,7 +384,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                         fontWeight: FontWeight.bold,
                         color: black),
                   ),
-                  Icon(AntDesign.search1)
+                  Icon(Icons.add)
                 ],
               ),
             ),
@@ -576,11 +479,7 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text("Budget name ",
-                    style: TextStyle(
-                        fontSize: 13,
-                        fontWeight: FontWeight.w500,
-                        color: black.withOpacity(0.6))),
+
                 TextField(
                   controller: _budgetName,
                   cursorColor: black,
@@ -599,11 +498,6 @@ class _CreateBudgetPageState extends State<CreateBudgetPage> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Enter amount",
-                              style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w500,
-                                  color: black.withOpacity(0.6))),
                           TextField(
                             controller: _budgetCost,
                             cursorColor: black,
@@ -666,7 +560,6 @@ double dateToGsheets(DateTime dateTime, {bool localTime = true}) {
 
 DateTime dateFromGsheets(String value, {bool localTime = true}) {
   final date = double.tryParse(value ?? '');
-  if (date == null) return null;
-  final millis = (date - gsDateBase) * gsDateFactor;
+  final millis = (date! - gsDateBase) * gsDateFactor;
   return DateTime.fromMillisecondsSinceEpoch(millis.toInt(), isUtc: localTime);
 }

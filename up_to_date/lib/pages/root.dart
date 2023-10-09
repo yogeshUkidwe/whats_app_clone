@@ -1,6 +1,5 @@
 import 'package:animated_bottom_navigation_bar/animated_bottom_navigation_bar.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_icons/flutter_icons.dart';
 import 'package:provider/provider.dart';
 import 'package:up_to_date/pages/budget_pages.dart';
 import 'package:up_to_date/pages/create_budget_page.dart';
@@ -10,6 +9,7 @@ import 'package:up_to_date/pages/state_page.dart';
 import 'package:up_to_date/theme/colors.dart';
 
 import '../json/create_budget_json.dart';
+import '../json/mainMenuTrans.dart';
 
 class RootApp extends StatefulWidget {
   @override
@@ -23,7 +23,13 @@ class _RootAppState extends State<RootApp> {
     return Scaffold(
       body: FutureBuilder(
           future: Provider.of<UsersSheetsApi>(context, listen: false)
-              .getTaskFromSheet(),
+              .getTaskFromSheet()
+              .then((value) {
+            Provider.of<MenuTransaction>(context, listen: false)
+                .getMainMenuFromSheet();
+            Provider.of<MenuTransaction>(context, listen: false)
+                .getSubMenuFromSheet();
+          }),
           builder: (context, dataSnapshot) {
             if (dataSnapshot.connectionState == ConnectionState.waiting) {
               return Center(
@@ -69,10 +75,10 @@ class _RootAppState extends State<RootApp> {
 
   getFooter() {
     List<IconData> iconItems = [
-      Ionicons.md_calendar,
-      Ionicons.md_stats,
-      Ionicons.md_wallet,
-      Ionicons.md_calendar,
+      Icons.search,
+      Icons.search,
+      Icons.search,
+      Icons.search
     ];
     return AnimatedBottomNavigationBar(
         activeColor: primary,

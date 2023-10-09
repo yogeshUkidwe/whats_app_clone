@@ -5,14 +5,18 @@ class Transaction {
   String budgetCost;
   String budgetType;
   String name;
+  String imageUrl;
+  String userName;
 
   Transaction(
-      {this.id,
-      this.dateTime,
-      this.budgetName,
-      this.budgetCost,
-      this.budgetType,
-      this.name});
+      {required this.id,
+      required this.dateTime,
+      required this.budgetName,
+      required this.budgetCost,
+      required this.budgetType,
+      required this.name,
+      required this.imageUrl,
+      required this.userName});
   factory Transaction.fromJson(dynamic json) {
     return Transaction(
         id: int.parse("${json['id']}"),
@@ -20,7 +24,9 @@ class Transaction {
         budgetName: "${json['Budget Name']}",
         budgetCost: "${json['Budget Amount']}",
         budgetType: "${json['Budget Type']}",
-        name: "${json['Name']}");
+        name: "${json['Name']}",
+        imageUrl: "${json['imageUrl']}",
+        userName: "${json['userName']}");
   }
   Map<String, dynamic> toJson() {
     return {

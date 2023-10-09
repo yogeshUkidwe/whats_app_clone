@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_icons/flutter_icons.dart';
+
 import 'package:up_to_date/json/budget_json.dart';
 import 'package:up_to_date/json/day_month.dart';
 import 'package:up_to_date/theme/colors.dart';
@@ -48,11 +48,11 @@ class _BudgetPageState extends State<BudgetPage> {
                       ),
                       Row(
                         children: [
-                          Icon(AntDesign.plus),
+                          Icon(Icons.search),
                           SizedBox(
                             width: 10,
                           ),
-                          Icon(AntDesign.search1),
+                          Icon(Icons.search),
                         ],
                       )
                     ],

@@ -1,9 +1,8 @@
 import 'package:collection/collection.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_icons/flutter_icons.dart';
+
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
-import 'package:table_calendar/table_calendar.dart';
 import 'package:up_to_date/json/create_budget_json.dart';
 import 'package:up_to_date/json/daily_json.dart';
 import 'package:up_to_date/json/day_month.dart';
@@ -22,8 +21,8 @@ class _DailyPageState extends State<DailyPage>
 
   List<Transaction> costList = [];
 
-  List _selectedEvents;
-  TabController _tabController;
+  late List _selectedEvents;
+  late TabController _tabController;
   int _currentIndex = 0;
   @override
   void initState() {
@@ -70,7 +69,7 @@ class _DailyPageState extends State<DailyPage>
                           fontWeight: FontWeight.bold,
                           color: black),
                     ),
-                    Icon(AntDesign.search1)
+                    Icon(Icons.search)
                   ],
                 ),
                 SizedBox(
@@ -226,11 +225,12 @@ class _DailyPageState extends State<DailyPage>
                                                       : Colors.green
                                                           .withOpacity(0.2),
                                             ),
-                                            child: Center(
-                                              child: Icon(
-                                                Ionicons.ios_wallet,
-                                              ),
-                                            ),
+                                            child: CircleAvatar(
+                                              radius: 30.0,
+                                              backgroundImage:
+                                              NetworkImage("${ costList[index].imageUrl}"),
+                                              backgroundColor: Colors.transparent,
+                                            )
                                           ),
                                           SizedBox(width: 15),
                                           Container(
@@ -310,6 +310,9 @@ class _DailyPageState extends State<DailyPage>
                   ),
                 );
               }
+              else{
+                return Container();
+              }
             }),
           ),
         ),
@@ -346,7 +349,7 @@ class _DailyPageState extends State<DailyPage>
                             fontWeight: FontWeight.bold,
                             color: black),
                       ),
-                      Icon(AntDesign.search1)
+                      Icon(Icons.search)
                     ],
                   ),
                   SizedBox(
@@ -406,7 +409,7 @@ class _DailyPageState extends State<DailyPage>
                                 ),
                                 child: Center(
                                   child: Icon(
-                                    Ionicons.ios_wallet,
+                                    Icons.search,
                                   ),
                                 ),
                               ),

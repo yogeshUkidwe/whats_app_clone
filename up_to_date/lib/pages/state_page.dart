@@ -1,7 +1,6 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_icons/flutter_icons.dart';
 
 import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
@@ -21,7 +20,7 @@ class StatsPage extends StatefulWidget {
 class _StatsPageState extends State<StatsPage>
     with SingleTickerProviderStateMixin {
   int activeMonth = 4;
-  TabController _tabController;
+  late TabController _tabController;
   int _currentIndex = 0;
   List<Transaction> costList = [];
   List<String> uniqueMonths = [];
@@ -61,7 +60,7 @@ class _StatsPageState extends State<StatsPage>
                           fontWeight: FontWeight.bold,
                           color: black),
                     ),
-                    Icon(AntDesign.search1)
+                    Icon(Icons.search)
                   ],
                 ),
                 SizedBox(
@@ -144,10 +143,13 @@ class _StatsPageState extends State<StatsPage>
                           ),
                           Positioned(
                             bottom: 0,
-                            child: Container(
-                              width: size.width - 20,
-                              height: 150,
-                              child: LineChart(mainData(costList, context)),
+                            child: SingleChildScrollView(
+                              scrollDirection: Axis.horizontal,
+                              child: Container(
+                                width: size.width - 20,
+                                height: 150,
+                                child: LineChart(mainData(costList, context)),
+                              ),
                             ),
                           )
                         ]),
