@@ -6,20 +6,25 @@ import 'package:provider/provider.dart';
 import 'package:socket_io_client/socket_io_client.dart' as IO;
 import '../CustomUi/replyCard.dart';
 import '../methods/searchOperations.dart';
+import '../models/MessageModel.dart';
 
 class IndividualPage extends StatefulWidget {
   ChatModel chatModel;
   ChatModel sourceChat;
-  IndividualPage(this.chatModel,this.sourceChat);
+
+  IndividualPage(this.chatModel, this.sourceChat);
 
   @override
   State<IndividualPage> createState() => _IndividualPageState();
 }
 
 class _IndividualPageState extends State<IndividualPage> {
+  List<MessageModel> messages = [];
   TextEditingController textEditingController = TextEditingController();
-  late IO.Socket socket;
+
+  late IO.Socket socket1;
   bool sendButton = false;
+  ScrollController _scrollController = ScrollController();
   @override
   void initState() {
     // TODO: implement initState
@@ -27,15 +32,49 @@ class _IndividualPageState extends State<IndividualPage> {
     connect();
   }
 
-  void connect() {
-    socket = IO.io("https://192.168.1.8:5000", <String, dynamic>{
+  void connect() async {
+    // MessageModel messageModel = MessageModel(sourceId: widget.sourceChat.id.toString(),targetId: );
+    socket1 = IO.io("http://192.168.1.8:5000", <String, dynamic>{
       "transports": ["websocket"],
       "autoConnect": false,
     });
-    socket.connect();
-    socket.emit("/test", "Hello world");
-    socket.onConnect((data) => print("Connected"));
-    print(socket.connected);
+    // socket = IO.io("https://192.168.0.109:5000", <String, dynamic>{
+    //   "transports": ["websocket"],
+    //   "autoConnect": false,
+    // });
+
+    var sss = socket1.connect();
+    socket1.emit("signin", widget.sourceChat.id);
+    socket1.onConnect((data) {
+      print("Connected");
+      socket1.on("message", (msg) {
+        print("ddd");
+        setMessage("destination", msg["message"]);
+        _scrollController.animateTo(
+            _scrollController
+                .position.maxScrollExtent,
+            duration: Duration(milliseconds: 300),
+            curve: Curves.easeOut);
+      });
+    });
+  }
+
+  void sendMessage(String message, int sourceId, int targetId) {
+    setMessage("source", message);
+    socket1.emit("message",
+        {"message": message, "sourceId": sourceId, "targetId": targetId});
+  }
+
+  void setMessage(String type, String message) {
+    MessageModel messageModel = MessageModel(
+        type: type,
+        message: message,
+        time: DateTime.now().toString().substring(10, 16));
+
+    setState(() {
+      messages.add(messageModel);
+      print(messages);
+    });
   }
 
   @override
@@ -131,116 +170,138 @@ class _IndividualPageState extends State<IndividualPage> {
                   )
                 ];
               },
-              icon: Icon(Icons.arrow_drop_down_outlined))
+              icon: Icon(Icons.more_vert))
         ],
       ),
       body: Container(
         color: Colors.white30,
         height: MediaQuery.of(context).size.height,
         width: MediaQuery.of(context).size.width,
-        child: Stack(
+        child: Column(
           children: [
-            Container(
-              height: MediaQuery.of(context).size.height - 140,
-              child: ListView(
+            Expanded(
+              child: ListView.builder(
+                controller: _scrollController,
+                itemBuilder: (context, index) {
+                  if(index==messages.length){
+                    return Container(height: 70,);
+                  }
+                  if (messages[index].type == "source") {
+                    return OwnMessageCard(
+                      msg: messages[index].message,time: messages[index].time,
+                    );
+                  } else {
+                    return ReplyCard(
+                      msg: messages[index].message,time: messages[index].time,
+                    );
+                  }
+                },
+                itemCount: messages.length+1,
                 shrinkWrap: true,
-                children: [
-                  OwnMessageCard(),
-                  ReplyCard(),
-                  OwnMessageCard(),
-                  ReplyCard(),
-                  OwnMessageCard(),
-                  ReplyCard(),
-                  OwnMessageCard(),
-                  ReplyCard(),
-                  OwnMessageCard(),
-                  ReplyCard(),
-                  OwnMessageCard(),
-                  ReplyCard(),
-                  OwnMessageCard(),
-                  ReplyCard(),
-                ],
               ),
             ),
             Align(
                 alignment: Alignment.bottomCenter,
-                child: Row(
-                  children: [
-                    Container(
-                        width: MediaQuery.of(context).size.width - 55,
-                        child: Card(
-                            margin:
-                                EdgeInsets.only(left: 2, right: 2, bottom: 8),
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(25)),
-                            child: TextFormField(
-                              textAlignVertical: TextAlignVertical.center,
-                              keyboardType: TextInputType.multiline,
-                              maxLines: 5,
-                              minLines: 1,
-                              onChanged: (value) {
-                                if (value.length > 0) {
-                                  setState(() {
-                                    sendButton = true;
-                                  });
-                                } else {
-                                  setState(() {
-                                    sendButton = false;
-                                  });
-                                }
-                              },
-                              controller: textEditingController,
-                              decoration: InputDecoration(
-                                  hintText: "Type a message",
-                                  border: InputBorder.none,
-                                  prefix: IconButton(
-                                    onPressed: () {},
-                                    icon: Icon(Icons.emoji_emotions),
+                child: Container(
+                  height: 70,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                              width: MediaQuery.of(context).size.width - 55,
+                              child: Card(
+                                  margin: EdgeInsets.only(
+                                      left: 2, right: 2, bottom: 8),
+                                  shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(25)),
+                                  child: TextFormField(
+                                    textAlignVertical: TextAlignVertical.center,
+                                    keyboardType: TextInputType.multiline,
+                                    maxLines: 5,
+                                    minLines: 1,
+                                    onChanged: (value) {
+                                      if (value.length > 0) {
+                                        setState(() {
+                                          sendButton = true;
+                                        });
+                                      } else {
+                                        setState(() {
+                                          sendButton = false;
+                                        });
+                                      }
+                                    },
+                                    controller: textEditingController,
+                                    decoration: InputDecoration(
+                                        hintText: "Type a message",
+                                        border: InputBorder.none,
+                                        prefix: IconButton(
+                                          onPressed: () {},
+                                          icon: Icon(Icons.emoji_emotions),
+                                        ),
+                                        suffix: Row(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            IconButton(
+                                                onPressed: () async {
+                                                  textEditingController
+                                                      .text = await Provider.of<
+                                                              SearchOperation>(
+                                                          context,
+                                                          listen: false)
+                                                      .getResult(
+                                                          textEditingController
+                                                              .text,
+                                                          "real data only");
+                                                },
+                                                icon: Icon(
+                                                  Icons.auto_awesome,
+                                                  color: Colors.purple,
+                                                )),
+                                            IconButton(
+                                                onPressed: () {
+                                                  showModalBottomSheet(
+                                                      context: context,
+                                                      backgroundColor:
+                                                          Colors.transparent,
+                                                      builder: (builder) =>
+                                                          buildAttach());
+                                                },
+                                                icon: Icon(Icons.attach_file)),
+                                          ],
+                                        ),
+                                        contentPadding: EdgeInsets.all(5)),
+                                  ))),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: CircleAvatar(
+                              child: IconButton(
+                                  icon: Icon(
+                                    sendButton ? Icons.send : Icons.mic,
+                                    color: Colors.white,
                                   ),
-                                  suffix: Row(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [
-                                      IconButton(
-                                          onPressed: () async {
-                                            textEditingController
-                                                .text = await Provider.of<
-                                                        SearchOperation>(
-                                                    context,
-                                                    listen: false)
-                                                .getResult(
-                                                    textEditingController.text,
-                                                    "real data only");
-                                          },
-                                          icon: Icon(
-                                            Icons.auto_awesome,
-                                            color: Colors.purple,
-                                          )),
-                                      IconButton(
-                                          onPressed: () {
-                                            showModalBottomSheet(
-                                                context: context,
-                                                backgroundColor:
-                                                    Colors.transparent,
-                                                builder: (builder) =>
-                                                    buildAttach());
-                                          },
-                                          icon: Icon(Icons.attach_file)),
-                                    ],
-                                  ),
-                                  contentPadding: EdgeInsets.all(5)),
-                            ))),
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: CircleAvatar(
-                        child: IconButton(
-                            icon: Icon(
-                              sendButton ? Icons.send : Icons.mic,
-                              color: Colors.white,
+                                  onPressed: () {
+                                    if(sendButton){
+                                    _scrollController.animateTo(
+                                        _scrollController
+                                            .position.maxScrollExtent,
+                                        duration: Duration(milliseconds: 300),
+                                        curve: Curves.easeOut);
+                                    if (sendButton) {
+                                      sendMessage(
+                                          textEditingController.text,
+                                          widget.sourceChat.id,
+                                          widget.chatModel.id);
+                                      textEditingController.clear();
+                                    }
+                                  }}),
                             ),
-                            onPressed: () {}),
-                      ),
-                    )
-                  ],
+                          )
+                        ],
+                      )
+                    ],
+                  ),
                 ))
           ],
         ),

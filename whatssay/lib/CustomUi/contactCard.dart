@@ -13,6 +13,7 @@ class _ContactCardState extends State<ContactCard> {
   Widget build(BuildContext context) {
     return Column(
       children: [
+
         ListTile(
           leading: Container(
             height: 53,

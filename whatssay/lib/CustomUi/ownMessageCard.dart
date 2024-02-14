@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class OwnMessageCard extends StatelessWidget {
+  String msg;
+  final String time;
+  OwnMessageCard({required this.msg,required this.time});
   @override
   Widget build(BuildContext context) {
     return Align(
@@ -18,7 +21,7 @@ class OwnMessageCard extends StatelessWidget {
               padding: const EdgeInsets.only(
                   left: 10.0, right: 60, top: 10, bottom: 20),
               child: Text(
-                "Hey",
+                msg,
                 style: TextStyle(fontSize: 16),
               ),
             ),
@@ -28,11 +31,16 @@ class OwnMessageCard extends StatelessWidget {
               child: Row(
                 children: [
                   Text(
-                    "20:50",
+                    time,
                     style: TextStyle(fontSize: 13, color: Colors.grey),
                   ),
-                  SizedBox(width: 5,),
-                  Icon(Icons.done_all,size: 20,)
+                  SizedBox(
+                    width: 5,
+                  ),
+                  Icon(
+                    Icons.done_all,
+                    size: 20,
+                  )
                 ],
               ),
             )

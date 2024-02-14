@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class ReplyCard extends StatelessWidget {
+  String msg;
+  final String time;
+  ReplyCard({required this.msg,required this.time});
   @override
   Widget build(BuildContext context) {
     return Align(
@@ -17,7 +20,7 @@ class ReplyCard extends StatelessWidget {
               padding: const EdgeInsets.only(
                   left: 10.0, right: 60, top: 10, bottom: 20),
               child: Text(
-                "Hello",
+                msg,
                 style: TextStyle(fontSize: 16),
               ),
             ),
@@ -25,7 +28,7 @@ class ReplyCard extends StatelessWidget {
               bottom: 4,
               right: 10,
               child: Text(
-                "20:50",
+                time,
                 style: TextStyle(fontSize: 13, color: Colors.grey),
               ),
             )

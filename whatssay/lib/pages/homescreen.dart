@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:whatssay/models/ChatModel.dart';
 import 'package:whatssay/pages/selectContact.dart';
+import 'package:whatssay/pages/statusPage.dart';
 
 import 'cameraScreen.dart';
 import 'chats_screen.dart';
@@ -19,7 +20,7 @@ class _HomeScreenState extends State<HomeScreen>
   @override
   void initState() {
     // TODO: implement initState
-    _controller = TabController(length: 4, vsync: this, initialIndex: 0);
+    _controller = TabController(length: 4, vsync: this, initialIndex: 1);
     super.initState();
   }
 
@@ -29,6 +30,11 @@ class _HomeScreenState extends State<HomeScreen>
         appBar: AppBar(
           title: Row(children: [
             Text('ChatsApp'),
+
+          ]),
+          actions: [
+            IconButton(onPressed: () {}, icon: Icon(Icons.camera_alt_outlined)),
+            IconButton(onPressed: () {}, icon: Icon(Icons.search_rounded)),
             PopupMenuButton(
                 onSelected: (value) {
                   Navigator.push(
@@ -68,39 +74,36 @@ class _HomeScreenState extends State<HomeScreen>
                     )
                   ];
                 },
-                icon: Icon(Icons.arrow_drop_down_outlined))
-          ]),
-          actions: [
-            IconButton(onPressed: () {}, icon: Icon(Icons.camera_alt_outlined)),
-            IconButton(onPressed: () {}, icon: Icon(Icons.search_rounded)),
-            CircleAvatar(
-              backgroundImage: NetworkImage(
-                  "https://4.bp.blogspot.com/-Jx21kNqFSTU/UXemtqPhZCI/AAAAAAAAh74/BMGSzpU6F48/s1600/funny-cat-pictures-047-001.jpg"),
-              backgroundColor: Colors.white12,
-            )
+                icon: Icon(Icons.more_vert))
           ],
           backgroundColor: Color(0xff128C7E),
-          bottom: TabBar(tabs: [
-            Tab(
-              icon: Icon(Icons.people),
-            ),
-            Tab(
-              text: 'Chats',
-            ),
-            Tab(
-              text: 'Updates',
-            ),
-            Tab(
-              text: 'Calls',
-            )
-          ], controller: _controller),
+          bottom: TabBar(
+            tabs: [
+              Tab(
+                icon: Icon(Icons.people),
+              ),
+              Tab(
+                text: 'Chats',
+              ),
+              Tab(
+                text: 'Updates',
+              ),
+              Tab(
+                text: 'Calls',
+              )
+            ],
+            controller: _controller,
+          ),
         ),
         body: TabBarView(
           controller: _controller,
           children: [
             Text('Calls'),
-            ChatPage(chatmodels: widget.chatmodels,sourceChat: widget.sourceChat,),
-            Text('Updates'),
+            ChatPage(
+              chatmodels: widget.chatmodels,
+              sourceChat: widget.sourceChat,
+            ),
+            StatusPage(chatmodels: widget.chatmodels),
             CameraScreen(),
           ],
         ));
