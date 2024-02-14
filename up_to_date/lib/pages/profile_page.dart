@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'package:percent_indicator/circular_percent_indicator.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:up_to_date/theme/colors.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -51,7 +52,20 @@ class _ProfilePageState extends State<ProfilePage> {
                             fontWeight: FontWeight.bold,
                             color: black),
                       ),
-                      Icon(Icons.search)
+                      IconButton(
+                          onPressed: () async {
+                            final result = await Share.shareXFiles([
+                              XFile(
+                                  r"C:\Users\yoges\Downloads\Kurkure-Bhel-or-Chaat-1.jpg"),
+                              XFile(
+                                  r"C:\Users\yoges\Downloads\Kurkure-Bhel-or-Chaat-1.jpg")
+                            ]);
+
+                            if (result.status == ShareResultStatus.dismissed) {
+                              print('Did you not like the pictures?');
+                            }
+                          },
+                          icon: Icon(Icons.share))
                     ],
                   ),
                   SizedBox(
@@ -74,20 +88,20 @@ class _ProfilePageState extends State<ProfilePage> {
                                 ),
                                 quarterTurns: -2,
                               ),
-                              Positioned(
-                                top: 12,
-                                left: 12,
-                                child: Container(
-                                  width: 85,
-                                  height: 85,
-                                  decoration: BoxDecoration(
-                                      shape: BoxShape.circle,
-                                      image: DecorationImage(
-                                          image: NetworkImage(
-                                              'https://scontent.fbom10-1.fna.fbcdn.net/v/t1.6435-9/121833295_3637244156335184_111632800667234623_n.jpg?_nc_cat=101&ccb=1-5&_nc_sid=09cbfe&_nc_ohc=Eg34SAFg1VgAX9F0nme&_nc_ht=scontent.fbom10-1.fna&oh=0c9a01146c39285d6e85c796c385be88&oe=6181B554'),
-                                          fit: BoxFit.cover)),
-                                ),
-                              )
+                              // Positioned(
+                              //   top: 12,
+                              //   left: 12,
+                              //   child: Container(
+                              //     width: 85,
+                              //     height: 85,
+                              //     decoration: BoxDecoration(
+                              //         shape: BoxShape.circle,
+                              //         image: DecorationImage(
+                              //             image: NetworkImage(
+                              //                 'https://scontent.fbom10-1.fna.fbcdn.net/v/t1.6435-9/121833295_3637244156335184_111632800667234623_n.jpg?_nc_cat=101&ccb=1-5&_nc_sid=09cbfe&_nc_ohc=Eg34SAFg1VgAX9F0nme&_nc_ht=scontent.fbom10-1.fna&oh=0c9a01146c39285d6e85c796c385be88&oe=6181B554'),
+                              //             fit: BoxFit.cover)),
+                              //   ),
+                              // )
                             ],
                           ),
                         ),

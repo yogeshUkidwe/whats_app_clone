@@ -8,6 +8,8 @@ import 'package:up_to_date/json/daily_json.dart';
 import 'package:up_to_date/json/day_month.dart';
 import 'package:up_to_date/model/transaction.dart';
 import 'package:up_to_date/theme/colors.dart';
+import 'package:marquee/marquee.dart';
+import 'ChatScreen.dart';
 
 class DailyPage extends StatefulWidget {
   @override
@@ -26,20 +28,27 @@ class _DailyPageState extends State<DailyPage>
   int _currentIndex = 0;
   @override
   void initState() {
+
     List.generate(1000, (index) {
       final now = DateTime.now();
+
       final date = now.subtract(Duration(days: index));
       costList = Provider.of<UsersSheetsApi>(context, listen: false)
           .getListTransactionAsDate(date);
       if (costList.isNotEmpty) {
-        Provider.of<UsersSheetsApi>(context, listen: false).dateList.add(costList[0].dateTime);
+        Provider.of<UsersSheetsApi>(context, listen: false)
+            .dateList
+            .add(costList[0].dateTime);
       }
     });
 
     costList = [];
     // TODO: implement initState
     _tabController = TabController(
-        length: Provider.of<UsersSheetsApi>(context, listen: false).dateList.length, initialIndex: _currentIndex, vsync: this);
+        length:
+            Provider.of<UsersSheetsApi>(context, listen: false).dateList.length,
+        initialIndex: _currentIndex,
+        vsync: this);
   }
 
   @override
@@ -69,7 +78,29 @@ class _DailyPageState extends State<DailyPage>
                           fontWeight: FontWeight.bold,
                           color: black),
                     ),
-                    Icon(Icons.search)
+                    ElevatedButton(
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return SizedBox(
+                              height: size.height * 0.8,
+                              width: size.width * 0.8,
+                              child: AlertDialog(
+                                title: Text('Search Box'),
+                                content: StatefulBuilder(
+                                  builder: (BuildContext context,
+                                      StateSetter setState) {
+                                    return ChatScreen();
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      },
+                      child: Text('Open Chat'),
+                    )
                   ],
                 ),
                 SizedBox(
@@ -85,7 +116,7 @@ class _DailyPageState extends State<DailyPage>
         Container(
           width: size.width * 0.9,
           color: Colors
-              .red.shade100, // Customize the color of the tab bar if needed
+              .purple.shade100, // Customize the color of the tab bar if needed
           child: Row(
             children: [
               IconButton(
@@ -98,9 +129,14 @@ class _DailyPageState extends State<DailyPage>
                   labelStyle: TextStyle(fontWeight: FontWeight.w600),
                   isScrollable: true, // Make the tab bar scrollable
                   controller: _tabController,
-                  tabs: List.generate(Provider.of<UsersSheetsApi>(context, listen: false).dateList.length, (index) {
+                  tabs: List.generate(
+                      Provider.of<UsersSheetsApi>(context, listen: false)
+                          .dateList
+                          .length, (index) {
                     final now = DateTime.now();
-                    final date = Provider.of<UsersSheetsApi>(context, listen: false).dateList[index];
+                    final date =
+                        Provider.of<UsersSheetsApi>(context, listen: false)
+                            .dateList[index];
                     final dayOfWeek =
                         DateFormat.E().format(date); // Get the day of the week
                     final dayOfMonth =
@@ -130,10 +166,13 @@ class _DailyPageState extends State<DailyPage>
         Expanded(
           child: TabBarView(
             controller: _tabController,
-            children: List.generate(Provider.of<UsersSheetsApi>(context, listen: false).dateList.length, (index) {
-
+            children: List.generate(
+                Provider.of<UsersSheetsApi>(context, listen: false)
+                    .dateList
+                    .length, (index) {
               final now1 = DateTime.now();
-              final date1 = Provider.of<UsersSheetsApi>(context, listen: false).dateList[index];
+              final date1 = Provider.of<UsersSheetsApi>(context, listen: false)
+                  .dateList[index];
               costList = [];
               costList = Provider.of<UsersSheetsApi>(context, listen: false)
                   .getListTransactionAsDate(date1);
@@ -214,24 +253,24 @@ class _DailyPageState extends State<DailyPage>
                                       child: Row(
                                         children: [
                                           Container(
-                                            width: 50,
-                                            height: 50,
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              color:
-                                                  costList[index].budgetType ==
-                                                          "exp"
-                                                      ? red.withOpacity(0.2)
-                                                      : Colors.green
-                                                          .withOpacity(0.2),
-                                            ),
-                                            child: CircleAvatar(
-                                              radius: 30.0,
-                                              backgroundImage:
-                                              NetworkImage("${ costList[index].imageUrl}"),
-                                              backgroundColor: Colors.transparent,
-                                            )
-                                          ),
+                                              width: 50,
+                                              height: 50,
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                                color: costList[index]
+                                                            .budgetType ==
+                                                        "exp"
+                                                    ? red.withOpacity(0.2)
+                                                    : Colors.green
+                                                        .withOpacity(0.2),
+                                              ),
+                                              child: CircleAvatar(
+                                                radius: 30.0,
+                                                backgroundImage: NetworkImage(
+                                                    "${costList[index].imageUrl}"),
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                              )),
                                           SizedBox(width: 15),
                                           Container(
                                             width: (size.width - 90) * 0.5,
@@ -309,8 +348,7 @@ class _DailyPageState extends State<DailyPage>
                     ],
                   ),
                 );
-              }
-              else{
+              } else {
                 return Container();
               }
             }),

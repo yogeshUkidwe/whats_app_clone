@@ -11,6 +11,7 @@ import 'package:up_to_date/widgets/chart.dart';
 import '../constants/dateFormats.dart';
 import '../json/create_budget_json.dart';
 import '../model/transaction.dart';
+import 'ChatScreen.dart';
 
 class StatsPage extends StatefulWidget {
   @override
@@ -60,7 +61,29 @@ class _StatsPageState extends State<StatsPage>
                           fontWeight: FontWeight.bold,
                           color: black),
                     ),
-                    Icon(Icons.search)
+                    ElevatedButton(
+                      onPressed: () {
+                        showDialog(
+                          context: context,
+                          builder: (BuildContext context) {
+                            return SizedBox(
+                              height: size.height * 0.8,
+                              width: size.width * 0.8,
+                              child: AlertDialog(
+                                title: Text('Search Box'),
+                                content: StatefulBuilder(
+                                  builder: (BuildContext context,
+                                      StateSetter setState) {
+                                    return ChatScreen();
+                                  },
+                                ),
+                              ),
+                            );
+                          },
+                        );
+                      },
+                      child: Text('Open Chat'),
+                    )
                   ],
                 ),
                 SizedBox(

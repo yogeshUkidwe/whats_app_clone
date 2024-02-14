@@ -6,9 +6,11 @@ import 'package:up_to_date/pages/root.dart';
 import 'json/mainMenuTrans.dart';
 
 void main() async {
+  Provider.debugCheckInvalidValueType = null;
   runApp(MultiProvider(
     providers: [
-      Provider(create: (_) => UsersSheetsApi()),Provider(create: (_) => MenuTransaction())
+      ChangeNotifierProvider(create: (_) => UsersSheetsApi()),
+      ChangeNotifierProvider(create: (_) => MenuTransaction())
     ],
     child: MaterialApp(
       debugShowCheckedModeBanner: false,
