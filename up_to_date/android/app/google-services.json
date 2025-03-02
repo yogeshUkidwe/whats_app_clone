@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "485294725664",
+    "project_id": "uptodate-76d41",
+    "storage_bucket": "uptodate-76d41.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:485294725664:android:0a4884ba9a0aaf17103a45",
+        "android_client_info": {
+          "package_name": "com.budget.uptodate"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCbaC-1aA1Ax11IcuxS81d30ivUvghT_lQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
